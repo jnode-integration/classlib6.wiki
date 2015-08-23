@@ -11,7 +11,10 @@ Let say we have the following class :
     package my.pkg;
     public class MyClass {
         private int aPrivateValue;
+
         private native int aNativeMethod(char c);
+
+        private static native String aStaticNativeMethod(char c);
     }
 
 The Classlib developer must add the following class : 
@@ -19,8 +22,13 @@ The Classlib developer must add the following class :
     package my.pkg;
     public class NativeMyClass {
         private static int aNativeMethod(MyClass myClass, char c) {
-            // TODO implement the native method for JNode
+            // implementation of the native method for JNode
             return myClass.aPrivateValue;
+        }
+
+        private static String aStaticNativeMethod(char c) {
+            // implementation of the native method for JNode
+            return c + " ";
         }
     }
 
