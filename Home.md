@@ -35,7 +35,7 @@ The Classlib developer must add the following class :
 The key points are :
 * Create a class in the same package.
 * Prepend _Native_ to the class name (even if it already starts with _Native_) to get the new class name.
-* In the new class, copy each method marked as _native_ and modify the signature : 
+* In the new class, copy each method marked as _native_ and modify its signature : 
   * Remove the _native_ keyword
   * If the method is not _static_, add the _static_ keyword and add an extra argument at the first place : the type of this argument must be the source class
   * If the method is _static_, there is no more modification to do
